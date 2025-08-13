@@ -533,4 +533,221 @@ TEMPLATES = {
             "Recycled steel: ~{steel_rc_pct}%",
         ],
     },
+
+        "prelims_time_related": {
+        "label": "Preliminaries (time-related)",
+        "fields": [
+            {"key": "period_weeks", "label": "Preliminaries period (weeks)", "type": "number", "default": 40, "min": 1, "max": 260, "step": 1},
+            {"key": "working_hours_per_week", "label": "Working hours per week", "type": "number", "default": 45, "min": 20, "max": 84, "step": 1},
+            {"key": "shift_pattern", "label": "Shift pattern", "type": "select", "options": ["Single shift", "Extended day", "Double shift"], "default": "Single shift"},
+            {"key": "energy_source", "label": "Site energy source", "type": "select",
+             "options": ["Temporary builder’s supply (grid)", "Hybrid solar + battery + HVO generator", "HVO generator only", "Diesel generator"], "default": "Temporary builder’s supply (grid)"},
+            {"key": "hvo_pct", "label": "HVO blend (%) (if generators)", "type": "number", "default": 100, "min": 0, "max": 100, "step": 5},
+            {"key": "expected_energy_kwh_per_week", "label": "Expected site energy use (kWh/week)", "type": "number", "default": 3200, "min": 0, "max": 100000, "step": 50},
+            {"key": "reporting_freq", "label": "Carbon reporting frequency", "type": "select", "options": ["Weekly", "Monthly"], "default": "Monthly"},
+            {"key": "framework", "label": "Reporting framework", "type": "select", "options": ["RICS Whole Life Carbon (2023)", "PAS 2080 aligned"], "default": "RICS Whole Life Carbon (2023)"},
+        ],
+        "sentence": (
+            "NRM1 — {element} / {subelement} / {item}: time-related preliminaries for {period_weeks} weeks, "
+            "{shift_pattern} at ~{working_hours_per_week} hrs/week; site energy via {energy_source} "
+            "(HVO blend {hvo_pct}% where applicable), estimated {expected_energy_kwh_per_week} kWh/week; "
+            "carbon reporting {reporting_freq} under {framework}."
+        ),
+        "included": [
+            "Programme allowance: {period_weeks} weeks at ~{working_hours_per_week} hrs/week ({shift_pattern})",
+            "Site energy: {energy_source}; HVO blend {hvo_pct}%",
+            "Estimated energy use: {expected_energy_kwh_per_week} kWh/week",
+            "Carbon reporting: {reporting_freq} under {framework}",
+        ],
+    },
+
+    "prelims_temp_works": {
+        "label": "Temporary works (scaffolds/hoardings)",
+        "fields": [
+            # Scaffolding
+            {"key": "scaffold_type", "label": "Scaffold type", "type": "select",
+             "options": ["Facade scaffold", "Birdcage scaffold", "Independent tied scaffold"], "default": "Facade scaffold"},
+            {"key": "scaffold_duration_weeks", "label": "Scaffold duration (weeks)", "type": "number", "default": 24, "min": 1, "max": 260, "step": 1},
+            {"key": "scaffold_lifts", "label": "Number of boarded lifts", "type": "number", "default": 2, "min": 1, "max": 8, "step": 1},
+            {"key": "scaffold_boarded_width", "label": "Boarded width", "type": "text", "default": "2 boards (approx. 450 mm)"},
+            {"key": "scaffold_sheeting", "label": "Sheeting/containment", "type": "select", "options": ["None", "Debris netting", "Monarflex sheeting"], "default": "Debris netting"},
+            {"key": "scaffold_reuse_pct", "label": "Re-use of scaffold components (%)", "type": "number", "default": 90, "min": 50, "max": 100, "step": 5},
+            # Hoardings
+            {"key": "hoarding_type", "label": "Hoarding type", "type": "select", "options": ["Timber framed", "Steel framed reusable panels", "Heras mesh panels"], "default": "Steel framed reusable panels"},
+            {"key": "hoarding_height_m", "label": "Hoarding height (m)", "type": "number", "default": 2.4, "min": 1.8, "max": 4.0, "step": 0.1},
+            {"key": "hoarding_perimeter_m", "label": "Perimeter length (m)", "type": "number", "default": 180, "min": 10, "max": 5000, "step": 5},
+            {"key": "gates_qty", "label": "Vehicle/pedestrian gates (qty)", "type": "number", "default": 3, "min": 0, "max": 50, "step": 1},
+        ],
+        "sentence": (
+            "NRM1 — {element} / {subelement} / {item}: scaffolding — {scaffold_type}, {scaffold_lifts} boarded lifts, "
+            "{scaffold_boarded_width} with {scaffold_sheeting}; reuse of components ~{scaffold_reuse_pct}%; duration {scaffold_duration_weeks} weeks. "
+            "Hoardings — {hoarding_type}, {hoarding_height_m} m high, ~{hoarding_perimeter_m} m perimeter with {gates_qty} gates."
+        ),
+        "included": [
+            "Scaffold: {scaffold_type}; lifts {scaffold_lifts}; width {scaffold_boarded_width}; sheeting {scaffold_sheeting}",
+            "Reuse rate (scaffold components): ~{scaffold_reuse_pct}%",
+            "Scaffold hire duration: {scaffold_duration_weeks} weeks",
+            "Hoardings: {hoarding_type}, {hoarding_height_m} m high, {hoarding_perimeter_m} m perimeter; gates: {gates_qty}",
+        ],
+    },
+
+    "prelims_traffic_logistics": {
+        "label": "Traffic management & logistics",
+        "fields": [
+            {"key": "logistics_strategy", "label": "Logistics strategy", "type": "select",
+             "options": ["Just-in-time (JIT)", "Consolidation centre + scheduled deliveries", "Mixed strategy"], "default": "Consolidation centre + scheduled deliveries"},
+            {"key": "delivery_hours", "label": "Delivery hours", "type": "text", "default": "07:00–18:00 weekdays; Saturday by arrangement"},
+            {"key": "vehicle_standard", "label": "Vehicle emissions standard", "type": "select", "options": ["Euro VI / Clean Air Zone compliant", "Euro V or better"], "default": "Euro VI / Clean Air Zone compliant"},
+            {"key": "idling_policy", "label": "Engine idling policy", "type": "text", "default": "No-idling enforced; shut down >1 min dwell"},
+            {"key": "on_site_plant_fuel", "label": "On-site plant fuel", "type": "select", "options": ["Grid electric where possible", "HVO (B100) preferred", "Diesel"], "default": "HVO (B100) preferred"},
+            {"key": "plant_stage", "label": "Plant emissions stage", "type": "select", "options": ["Stage V", "Stage IV or better"], "default": "Stage V"},
+        ],
+        "sentence": (
+            "NRM1 — {element} / {subelement} / {item}: logistics via {logistics_strategy}; deliveries {delivery_hours}; "
+            "vehicles {vehicle_standard}; {idling_policy}. On-site plant fuel: {on_site_plant_fuel} (plant {plant_stage})."
+        ),
+        "included": [
+            "Strategy: {logistics_strategy}",
+            "Delivery window: {delivery_hours}",
+            "Vehicle standard: {vehicle_standard}",
+            "Idling: {idling_policy}",
+            "Plant: {on_site_plant_fuel}, emissions stage {plant_stage}",
+        ],
+    },
+
+    "prelims_sustainability_reporting": {
+        "label": "Sustainability reporting & metering",
+        "fields": [
+            {"key": "metering_scope", "label": "Metering scope", "type": "select",
+             "options": ["Electricity + Water + Fuel", "Electricity + Water", "Electricity only"], "default": "Electricity + Water + Fuel"},
+            {"key": "elec_metering", "label": "Electricity metering", "type": "text", "default": "Smart meters with half-hourly data"},
+            {"key": "diesel_metering", "label": "Fuel metering (if any)", "type": "text", "default": "Bunded tanks with pulse-output meters"},
+            {"key": "water_metering", "label": "Water metering", "type": "text", "default": "Inline meters with weekly reads"},
+            {"key": "reporting_freq", "label": "Reporting frequency", "type": "select", "options": ["Weekly", "Monthly"], "default": "Monthly"},
+            {"key": "platform", "label": "Reporting platform", "type": "text", "default": "Contractor’s carbon dashboard (export to XLSX)"},
+            {"key": "targets", "label": "Targets / KPIs", "type": "text", "default": "kWh/m²/week, litres/person/day, fuel litres/week"},
+        ],
+        "sentence": (
+            "NRM1 — {element} / {subelement} / {item}: metering scope {metering_scope}; electricity: {elec_metering}; fuel: {diesel_metering}; "
+            "water: {water_metering}; reporting {reporting_freq} via {platform}; KPIs: {targets}."
+        ),
+        "included": [
+            "Scope: {metering_scope}",
+            "Electricity: {elec_metering}",
+            "Fuel: {diesel_metering}",
+            "Water: {water_metering}",
+            "Reporting: {reporting_freq} via {platform}",
+            "KPIs: {targets}",
+        ],
+    },
+
+    "prelims_commissioning_mgmt": {
+        "label": "Commissioning management prelims",
+        "fields": [
+            {"key": "lead", "label": "Commissioning leadership", "type": "select", "options": ["Main contractor", "Independent commissioner (CxA)"], "default": "Independent commissioner (CxA)"},
+            {"key": "plan", "label": "Commissioning plan", "type": "select", "options": ["CIBSE guidance aligned", "Contractor standard"], "default": "CIBSE guidance aligned"},
+            {"key": "seasonal", "label": "Seasonal commissioning", "type": "select", "options": ["Included", "Excluded"], "default": "Included"},
+            {"key": "bms_trends", "label": "BMS trend logs", "type": "select", "options": ["Included", "Excluded"], "default": "Included"},
+            {"key": "witness", "label": "Witness testing", "type": "text", "default": "Client and designer witness of key systems"},
+        ],
+        "sentence": (
+            "NRM1 — {element} / {subelement} / {item}: commissioning management by {lead}; plan {plan}; "
+            "seasonal commissioning: {seasonal}; BMS trend logs: {bms_trends}; witness testing: {witness}."
+        ),
+        "included": [
+            "Leadership: {lead}",
+            "Plan: {plan}",
+            "Seasonal commissioning: {seasonal}",
+            "BMS trend logs: {bms_trends}",
+            "Witness testing: {witness}",
+        ],
+    },
+
+    "prelims_site_establishment": {
+        "label": "Site establishment (welfare, offices)",
+        "fields": [
+            {"key": "welfare_units", "label": "Welfare units", "type": "text", "default": "Canteen, drying room, toilets, first aid"},
+            {"key": "office_area_m2", "label": "Site office area (m²)", "type": "number", "default": 120, "min": 10, "max": 2000, "step": 5},
+            {"key": "power", "label": "Power strategy", "type": "select",
+             "options": ["Temporary builder’s supply (grid)", "Hybrid solar + battery + HVO generator", "HVO generator only"], "default": "Temporary builder’s supply (grid)"},
+            {"key": "hvo_pct", "label": "HVO blend (%) (if generators)", "type": "number", "default": 100, "min": 0, "max": 100, "step": 5},
+            {"key": "efficiency_measures", "label": "Efficiency measures", "type": "text", "default": "LED lighting, timers, thermostatic controls, insulated cabins"},
+        ],
+        "sentence": (
+            "NRM1 — {element} / {subelement} / {item}: site establishment with welfare ({welfare_units}) and offices (~{office_area_m2} m²); "
+            "power via {power} (HVO {hvo_pct}% where applicable); efficiency measures: {efficiency_measures}."
+        ),
+        "included": [
+            "Welfare: {welfare_units}",
+            "Site office area: ~{office_area_m2} m²",
+            "Power: {power}; HVO blend {hvo_pct}%",
+            "Efficiency: {efficiency_measures}",
+        ],
+    },
+
+    "prelims_hoardings_gates": {
+        "label": "Hoardings and gates",
+        "fields": [
+            {"key": "type", "label": "Hoarding type", "type": "select", "options": ["Timber framed", "Steel framed reusable panels", "Heras mesh panels"], "default": "Steel framed reusable panels"},
+            {"key": "height_m", "label": "Height (m)", "type": "number", "default": 2.4, "min": 1.8, "max": 4.0, "step": 0.1},
+            {"key": "perimeter_m", "label": "Perimeter length (m)", "type": "number", "default": 180, "min": 10, "max": 5000, "step": 5},
+            {"key": "graphics", "label": "Graphics / branding", "type": "select", "options": ["None", "Project branding panels", "Wayfinding / safety signage"], "default": "Wayfinding / safety signage"},
+            {"key": "gates_qty", "label": "Vehicle/pedestrian gates (qty)", "type": "number", "default": 3, "min": 0, "max": 50, "step": 1},
+            {"key": "reuse_pct", "label": "Reuse of panels (%)", "type": "number", "default": 85, "min": 50, "max": 100, "step": 5},
+        ],
+        "sentence": (
+            "NRM1 — {element} / {subelement} / {item}: hoardings {type}, {height_m} m high, ~{perimeter_m} m perimeter with {gates_qty} gates; "
+            "graphics: {graphics}; reuse of panels ~{reuse_pct}%."
+        ),
+        "included": [
+            "Type/height: {type}, {height_m} m",
+            "Perimeter: ~{perimeter_m} m; gates: {gates_qty}",
+            "Graphics: {graphics}",
+            "Reuse rate: ~{reuse_pct}%",
+        ],
+    },
+
+    "prelims_cranage": {
+        "label": "Cranage & lifting prelims",
+        "fields": [
+            {"key": "crane_type", "label": "Crane type", "type": "select", "options": ["Tower crane", "Mobile crane", "Spider crane"], "default": "Tower crane"},
+            {"key": "quantity", "label": "Quantity", "type": "number", "default": 1, "min": 1, "max": 6, "step": 1},
+            {"key": "duration_weeks", "label": "Duration (weeks)", "type": "number", "default": 30, "min": 1, "max": 260, "step": 1},
+            {"key": "max_load_t", "label": "Max load (t)", "type": "number", "default": 8.0, "min": 0.5, "max": 100.0, "step": 0.1},
+            {"key": "max_radius_m", "label": "Max radius (m)", "type": "number", "default": 55, "min": 10, "max": 100, "step": 1},
+            {"key": "power_fuel", "label": "Power/fuel", "type": "select", "options": ["Grid electric", "HVO", "Diesel"], "default": "Grid electric"},
+            {"key": "ooh_lifts", "label": "Out-of-hours lifts", "type": "select", "options": ["Included as required", "Excluded"], "default": "Included as required"},
+        ],
+        "sentence": (
+            "NRM1 — {element} / {subelement} / {item}: {quantity} × {crane_type} for {duration_weeks} weeks; "
+            "capacity up to {max_load_t} t at {max_radius_m} m; power/fuel {power_fuel}; OOH lifts: {ooh_lifts}."
+        ),
+        "included": [
+            "Crane(s): {crane_type} × {quantity}",
+            "Duration: {duration_weeks} weeks",
+            "Capacity: {max_load_t} t @ {max_radius_m} m",
+            "Power/fuel: {power_fuel}",
+            "Out-of-hours: {ooh_lifts}",
+        ],
+    },
+
+    "prelims_environmental_monitoring": {
+        "label": "Environmental monitoring",
+        "fields": [
+            {"key": "scope", "label": "Scope", "type": "text", "default": "Noise, vibration, dust (PM10/PM2.5), water run-off"},
+            {"key": "equipment", "label": "Monitoring equipment", "type": "text", "default": "Calibrated meters with data logging & alerts"},
+            {"key": "freq", "label": "Reporting frequency", "type": "select", "options": ["Weekly", "Monthly"], "default": "Weekly"},
+            {"key": "mitigations", "label": "Mitigation measures", "type": "text", "default": "Acoustic barriers, mist cannons, wheel wash, silt traps"},
+        ],
+        "sentence": (
+            "NRM1 — {element} / {subelement} / {item}: environmental monitoring for {scope}; equipment {equipment}; reporting {freq}; mitigations: {mitigations}."
+        ),
+        "included": [
+            "Scope: {scope}",
+            "Equipment: {equipment}",
+            "Reporting: {freq}",
+            "Mitigations: {mitigations}",
+        ],
+    },
 }
+
