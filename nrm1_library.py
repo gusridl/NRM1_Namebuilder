@@ -7,17 +7,17 @@
 NRM1_LIBRARY = {
     "Preliminaries": {
         "Project preliminaries": {
-            "Preliminaries (time-related)": "raised_floor",     # placeholder
-            "Temporary works (scaffolds/hoardings)": "raised_floor",
-            "Traffic management & logistics": "raised_floor",
-            "Sustainability reporting & metering": "raised_floor",
-            "Commissioning management prelims": "raised_floor",
+            "Preliminaries (time-related)": "prelims_time_related",
+            "Temporary works (scaffolds/hoardings)": "prelims_temp_works",
+            "Traffic management & logistics": "prelims_traffic_logistics",
+            "Sustainability reporting & metering": "prelims_sustainability_reporting",
+            "Commissioning management prelims": "prelims_commissioning_mgmt",
         },
         "Management & site setup": {
-            "Site establishment (welfare, offices)": "raised_floor",
-            "Hoardings and gates": "raised_floor",
-            "Cranage & lifting prelims": "raised_floor",
-            "Environmental monitoring": "raised_floor",
+            "Site establishment (welfare, offices)": "prelims_site_establishment",
+            "Hoardings and gates": "prelims_hoardings_gates",
+            "Cranage & lifting prelims": "prelims_cranage",
+            "Environmental monitoring": "prelims_environmental_monitoring",
         },
     },
 
